@@ -75,6 +75,9 @@ echo "MONGODB_URI=mongodb://localhost:27017/notes-app" > .env.local
 
 # Start dev server
 npm run dev
+
+# Build Server
+npm run start:notes #visit: http://localhost:9090
 ```
 
 Visit `http://localhost:3000`

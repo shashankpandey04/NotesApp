@@ -1,6 +1,6 @@
 import { getNoteById } from '../../../services/note.service';
 import { NoteForm } from '../../../components/notes/NoteForm';
-import { DeleteNoteButton } from '../../../components/notes/DeleteNoteButton';
+import { DeleteNoteButton } from '@/components/notes/DeleteNoteButton';
 import { notFound } from 'next/navigation';
 
 export default async function NotePage({ params }: { params: Promise<{ id: string }> }) {
