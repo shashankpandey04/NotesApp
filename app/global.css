@@ -1,0 +1,326 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+	/* Notion color palette */
+	--bg-primary: #ffffff;
+	--bg-secondary: #fafbfc;
+	--bg-tertiary: #f5f5f5;
+	--bg-hover: #f0f0f0;
+	--border-light: #e0e0e0;
+	--border-default: #d9d9d9;
+	--text-primary: #37352f;
+	--text-secondary: #626262;
+	--text-tertiary: #9b9a97;
+	--accent: #0071e3;
+}
+
+html, body {
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+	min-height: 100vh;
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	letter-spacing: 0.2px;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	-webkit-font-smoothing: subpixel-antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	margin: 0;
+	padding: 0;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+input:focus,
+textarea:focus,
+button:focus {
+	outline: none;
+}
+
+/* Notion-like container */
+.notion-container {
+	max-width: 48rem;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: 1.5rem;
+	padding-right: 1.5rem;
+}
+
+/* Subtle border for cards and inputs */
+.notion-card, .notion-input, .notion-textarea {
+	border: 1px solid var(--border-light);
+	border-radius: 0.25rem;
+	background-color: var(--bg-primary);
+}
+
+/* Soft hover for cards */
+.notion-card {
+	transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.notion-card:hover {
+	background-color: var(--bg-secondary);
+}
+
+/* Editor area */
+.notion-editor {
+	width: 100%;
+	max-width: 48rem;
+	margin-left: auto;
+	margin-right: auto;
+	padding-top: 3rem;
+	padding-bottom: 3rem;
+	padding-left: 2rem;
+	padding-right: 2rem;
+}
+
+/* Title input */
+.notion-title {
+	font-size: 2.2rem;
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.02em;
+	background-color: transparent;
+	outline: none;
+	border: none;
+	padding-left: 0;
+	padding-right: 0;
+	padding-top: 0;
+	padding-bottom: 0.5rem;
+	width: 100%;
+	color: var(--text-primary);
+	margin-bottom: 1.5rem;
+	transition: opacity 0.15s ease;
+}
+
+.notion-title::placeholder {
+	color: var(--text-tertiary);
+}
+
+.notion-title:focus {
+	opacity: 0.7;
+}
+
+/* Content textarea */
+.notion-content {
+	min-height: 400px;
+	resize: vertical;
+	background-color: transparent;
+	outline: none;
+	border: none;
+	padding-left: 0;
+	padding-right: 0;
+	padding-top: 0;
+	padding-bottom: 0;
+	font-size: 1rem;
+	line-height: 1.6;
+	width: 100%;
+	color: var(--text-primary);
+	font-family: inherit;
+	font-weight: 400;
+	transition: opacity 0.15s ease;
+}
+
+.notion-content::placeholder {
+	color: var(--text-tertiary);
+}
+
+.notion-content:focus {
+	opacity: 0.7;
+}
+
+/* Sidebar */
+.notion-sidebar {
+	background-color: var(--bg-primary);
+	border-right: 1px solid var(--border-light);
+	width: 260px;
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	box-shadow: inset -1px 0 0 rgba(55, 53, 47, 0.05);
+}
+
+/* Sidebar header */
+.notion-sidebar-header {
+	padding: 1rem 1.5rem;
+	border-bottom: 1px solid var(--border-light);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+}
+
+.notion-sidebar-header h2 {
+	margin: 0;
+	font-size: 1rem;
+	font-weight: 600;
+	color: var(--text-primary);
+	letter-spacing: 0.5px;
+}
+
+/* New note button */
+.notion-new-button {
+	padding: 0.5rem 0.75rem;
+	border: 1px solid var(--border-light);
+	border-radius: 0.25rem;
+	background-color: var(--bg-primary);
+	color: var(--text-primary);
+	font-size: 0.875rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	white-space: nowrap;
+}
+
+.notion-new-button:hover {
+	background-color: var(--bg-tertiary);
+	border-color: var(--border-default);
+}
+
+.notion-new-button:active {
+	background-color: var(--bg-hover);
+}
+
+/* Sidebar note list */
+.notion-sidebar-list {
+	flex: 1;
+	overflow-y: auto;
+	padding-left: 0.75rem;
+	padding-right: 0.75rem;
+	padding-top: 0.75rem;
+	padding-bottom: 0.75rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+}
+
+.notion-sidebar-list::-webkit-scrollbar {
+	width: 6px;
+}
+
+.notion-sidebar-list::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.notion-sidebar-list::-webkit-scrollbar-thumb {
+	background: rgba(55, 53, 47, 0.1);
+	border-radius: 3px;
+}
+
+.notion-sidebar-list::-webkit-scrollbar-thumb:hover {
+	background: rgba(55, 53, 47, 0.2);
+}
+
+/* Sidebar note card */
+.notion-sidebar-card {
+	display: block;
+	padding-left: 1rem;
+	padding-right: 0.75rem;
+	padding-top: 0.5rem;
+	padding-bottom: 0.5rem;
+	border-radius: 0.25rem;
+	border: 1px solid transparent;
+	background-color: transparent;
+	color: var(--text-primary);
+	font-size: 0.95rem;
+	font-weight: 500;
+	cursor: pointer;
+	transition: all 0.15s ease;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	user-select: none;
+}
+
+.notion-sidebar-card:hover {
+	background-color: var(--bg-tertiary);
+}
+
+.notion-sidebar-card-active {
+	background-color: var(--bg-hover);
+	border: 1px solid var(--border-light);
+	font-weight: 600;
+}
+
+/* Empty state */
+.notion-empty-state {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	color: var(--text-tertiary);
+	font-size: 1rem;
+}
+
+/* Muted text */
+.notion-muted {
+	color: var(--text-tertiary);
+	font-size: 0.875rem;
+	line-height: 1.4;
+}
+
+/* Responsive styles for mobile */
+@media (max-width: 640px) {
+	.notion-sidebar {
+		width: 100%;
+		min-height: auto;
+		border-right: none;
+		border-bottom: 1px solid var(--border-light);
+		flex-direction: row;
+		flex-wrap: wrap;
+		padding: 0.75rem;
+		box-shadow: none;
+	}
+
+	.notion-sidebar-header {
+		width: 100%;
+		padding: 0.5rem 0.75rem;
+		border-bottom: none;
+	}
+
+	.notion-sidebar-header h2 {
+		margin: 0;
+		font-size: 0.875rem;
+	}
+
+	.notion-sidebar-list {
+		width: 100%;
+		padding: 0;
+		margin: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.notion-sidebar-card {
+		flex: 0 1 calc(50% - 0.25rem);
+		padding: 0.5rem;
+		margin: 0;
+	}
+
+	.notion-editor {
+		padding-top: 1.5rem;
+		padding-bottom: 1.5rem;
+		padding-left: 1rem;
+		padding-right: 1rem;
+	}
+}
+
+/* Remove blue autofill background in Chrome */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+	-webkit-box-shadow: 0 0 0 1000px white inset !important;
+	box-shadow: 0 0 0 1000px white inset !important;
+	-webkit-text-fill-color: #111827 !important;
+}
